@@ -1,0 +1,37 @@
+[
+  {
+    "object": "banana",
+    "norwegian": "en banan",
+    "english": "a banana",
+    "sentence": "Jeg vil gjerne kjøpe en banan.",
+    "sentence_english": "I would like to buy a banana."
+  },
+  {
+    "object": "apple",
+    "norwegian": "et eple",
+    "english": "an apple",
+    "sentence": "Jeg vil gjerne kjøpe et eple.",
+    "sentence_english": "I would like to buy an apple."
+  },
+  {
+    "object": "energy_drink",
+    "norwegian": "en energidrikk",
+    "english": "an energy drink",
+    "sentence": "Jeg vil gjerne kjøpe en energidrikk.",
+    "sentence_english": "I would like to buy an energy drink."
+  },
+  {
+    "object": "chewing_gum",
+    "norwegian": "en pakke tyggegummi",
+    "english": "a pack of chewing gum",
+    "sentence": "Jeg vil gjerne kjøpe en pakke tyggegummi.",
+    "sentence_english": "I would like to buy a pack of chewing gum."
+  },
+  {
+    "object": "health_supplement",
+    "norwegian": "en flaske tran",
+    "english": "a bottle of cod liver oil",
+    "sentence": "Jeg vil gjerne kjøpe en flaske tran.",
+    "sentence_english": "I would like to buy a bottle of cod liver oil."
+  }
+]
