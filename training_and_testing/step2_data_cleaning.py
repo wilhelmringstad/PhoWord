@@ -4,7 +4,7 @@ import cv2
 import pandas as pd
 from config import CLASSES, RAW_DATA_FOLDER, PROCESSED_DATA_FOLDER, RESULTS_FOLDER, IMAGE_SIZE
 
-BLUR_LIMIT = 50
+BLUR_LIMIT = 300
 TRAIN_SHARE = 0.70
 VAL_SHARE = 0.15
 
@@ -37,17 +37,17 @@ for class_name in CLASSES:
             continue
         seen_hashes.append(image_hash)
 
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-        if cv2.Laplacian(gray, cv2.CV_64F).var() < BLUR_LIMIT:
-            blurry += 1
-            continue
-
         height, width = image.shape[:2]
         side = min(height, width)
         top = (height - side) // 2
         left = (width - side) // 2
         image = image[top:top + side, left:left + side]
         image = cv2.resize(image, (IMAGE_SIZE, IMAGE_SIZE))
+
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        if cv2.Laplacian(gray, cv2.CV_64F).var() < BLUR_LIMIT:
+            blurry += 1
+            continue
 
         video_name, frame_number = image_name.rsplit(".", 1)[0].rsplit("_", 1)
         if video_name not in images:

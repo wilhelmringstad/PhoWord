@@ -1,0 +1,6 @@
+class,raw_images,unreadable,duplicates,blurry,train,val,test
+banana,364,0,0,1,254,54,55
+apple,363,0,0,28,233,50,52
+energy_drink,365,0,0,0,254,55,56
+chewing_gum,367,0,0,0,255,55,57
+health_supplement,280,0,0,0,196,42,42
