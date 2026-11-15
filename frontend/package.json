@@ -1,0 +1,13 @@
+{
+  "name": "phoword-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PhoWord web app: learn Norwegian from the things around you.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tools/test.mjs unit",
+    "test:browser": "node tools/test.mjs browser",
+    "test:all": "node tools/test.mjs all"
+  }
+}
