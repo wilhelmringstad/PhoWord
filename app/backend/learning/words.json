@@ -29,9 +29,44 @@
   },
   {
     "object": "health_supplement",
-    "norwegian": "en flaske tran",
-    "english": "a bottle of cod liver oil",
-    "sentence": "Jeg vil gjerne kjøpe en flaske tran.",
-    "sentence_english": "I would like to buy a bottle of cod liver oil."
+    "norwegian": "en boks tran",
+    "english": "a box of cod liver oil",
+    "sentence": "Jeg vil gjerne kjøpe en boks tran.",
+    "sentence_english": "I would like to buy a box of cod liver oil."
+  },
+  {
+    "object": "canned_corn",
+    "norwegian": "en boks mais",
+    "english": "a can of corn",
+    "sentence": "Jeg vil gjerne kjøpe en boks mais.",
+    "sentence_english": "I would like to buy a can of corn."
+  },
+  {
+    "object": "pasta",
+    "norwegian": "en pakke pasta",
+    "english": "a pack of pasta",
+    "sentence": "Jeg vil gjerne kjøpe en pakke pasta.",
+    "sentence_english": "I would like to buy a pack of pasta."
+  },
+  {
+    "object": "toothpaste",
+    "norwegian": "en tube tannkrem",
+    "english": "a tube of toothpaste",
+    "sentence": "Jeg vil gjerne kjøpe en tube tannkrem.",
+    "sentence_english": "I would like to buy a tube of toothpaste."
+  },
+  {
+    "object": "yoghurt_drink",
+    "norwegian": "en yoghurtdrikk",
+    "english": "a yoghurt drink",
+    "sentence": "Jeg vil gjerne kjøpe en yoghurtdrikk.",
+    "sentence_english": "I would like to buy a yoghurt drink."
+  },
+  {
+    "object": "shower_gel",
+    "norwegian": "en dusjsåpe",
+    "english": "a shower gel",
+    "sentence": "Jeg vil gjerne kjøpe en dusjsåpe.",
+    "sentence_english": "I would like to buy a shower gel."
   }
 ]

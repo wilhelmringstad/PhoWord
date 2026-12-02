@@ -7,7 +7,18 @@ from PIL import Image
 from torchvision import models, transforms
 
 WEIGHTS_FILE = os.path.join(os.path.dirname(__file__), "weights", "object_model.pt")
-CLASS_NAMES = ["apple", "banana", "chewing_gum", "energy_drink", "health_supplement"]
+CLASS_NAMES = [
+    "apple",
+    "banana",
+    "canned_corn",
+    "chewing_gum",
+    "energy_drink",
+    "health_supplement",
+    "pasta",
+    "shower_gel",
+    "toothpaste",
+    "yoghurt_drink",
+]
 IMAGE_SIZE = 128
 
 model = models.resnet18(weights=None)

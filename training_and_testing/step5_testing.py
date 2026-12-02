@@ -16,6 +16,21 @@ test_loader = get_loader("test", train=False)
 class_names = test_loader.dataset.classes
 results = []
 
+
+def show_example(position, index, labels, predictions):
+    image_path = test_loader.dataset.samples[index][0]
+    guess = class_names[predictions[index]]
+    answer = class_names[labels[index]]
+    if guess == answer:
+        color = "green"
+    else:
+        color = "red"
+    plt.subplot(2, 5, position)
+    plt.imshow(plt.imread(image_path))
+    plt.title("guess: " + guess + "\ntrue: " + answer, color=color)
+    plt.axis("off")
+
+
 for version in ["A", "B"]:
     best_accuracy = -1
     best_labels = []
@@ -53,22 +68,36 @@ for version in ["A", "B"]:
 
     matrix = confusion_matrix(best_labels, best_predictions)
     display = ConfusionMatrixDisplay(matrix, display_labels=class_names)
-    display.plot(xticks_rotation=45)
+    figure, axis = plt.subplots(figsize=(10, 9))
+    display.plot(ax=axis, xticks_rotation=45)
     plt.title("Version " + version)
     plt.tight_layout()
     plt.savefig(os.path.join(RESULTS_FOLDER, "confusion_matrix_" + version + ".png"))
     plt.close()
 
-    plt.figure(figsize=(12, 6))
-    for i in range(8):
-        index = i * len(best_labels) // 8
-        image_path = test_loader.dataset.samples[index][0]
-        plt.subplot(2, 4, i + 1)
-        plt.imshow(plt.imread(image_path))
-        plt.title("guess: " + class_names[best_predictions[index]] + "\ntrue: " + class_names[best_labels[index]])
-        plt.axis("off")
+    plt.figure(figsize=(16, 7))
+    for class_index in range(len(class_names)):
+        positions = []
+        for i in range(len(best_labels)):
+            if best_labels[i] == class_index:
+                positions.append(i)
+        show_example(class_index + 1, positions[len(positions) // 2], best_labels, best_predictions)
     plt.tight_layout()
     plt.savefig(os.path.join(RESULTS_FOLDER, "examples_" + version + ".png"))
     plt.close()
+
+    mistakes = []
+    for i in range(len(best_labels)):
+        if best_labels[i] != best_predictions[i]:
+            mistakes.append(i)
+
+    if len(mistakes) > 0:
+        count = min(10, len(mistakes))
+        plt.figure(figsize=(16, 7))
+        for number in range(count):
+            show_example(number + 1, mistakes[number * len(mistakes) // count], best_labels, best_predictions)
+        plt.tight_layout()
+        plt.savefig(os.path.join(RESULTS_FOLDER, "mistakes_" + version + ".png"))
+        plt.close()
 
 pd.DataFrame(results).to_csv(os.path.join(RESULTS_FOLDER, "test_results.csv"), index=False)
