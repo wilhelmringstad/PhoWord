@@ -1,6 +1,11 @@
-class,raw_images,unreadable,duplicates,blurry,train,val,test
-banana,364,0,0,1,254,54,55
-apple,363,0,0,28,233,50,52
-energy_drink,365,0,0,0,254,55,56
-chewing_gum,367,0,0,0,255,55,57
-health_supplement,280,0,0,0,196,42,42
+class,raw_images,unreadable,duplicates,blurry,held_out_video,train,val,test
+banana,1095,0,0,5,Banan 6,842,124,124
+apple,1006,0,0,60,Eple 6,724,111,111
+energy_drink,1100,0,0,0,Energidrikke 6,856,122,122
+chewing_gum,1046,0,0,28,Tyggis 6,797,110,111
+health_supplement,1009,0,0,0,Tran 6,767,121,121
+canned_corn,1335,0,0,5,Mais 6,1088,121,121
+pasta,1347,0,0,2,Pasta 6,1102,121,122
+toothpaste,1385,0,0,30,Tannkrem 6,1116,119,120
+yoghurt_drink,1374,0,0,5,Biola 6,1128,120,121
+shower_gel,1350,0,0,45,Dusjsape 6,1061,122,122

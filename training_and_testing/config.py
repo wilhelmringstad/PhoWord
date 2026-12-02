@@ -1,4 +1,15 @@
-CLASSES = ["banana", "apple", "energy_drink", "chewing_gum", "health_supplement"]
+CLASSES = [
+    "banana",
+    "apple",
+    "energy_drink",
+    "chewing_gum",
+    "health_supplement",
+    "canned_corn",
+    "pasta",
+    "toothpaste",
+    "yoghurt_drink",
+    "shower_gel",
+]
 
 VIDEO_FOLDER = "data/videos"
 RAW_DATA_FOLDER = "data/raw"

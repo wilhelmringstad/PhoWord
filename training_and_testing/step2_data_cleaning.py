@@ -5,8 +5,6 @@ import pandas as pd
 from config import CLASSES, RAW_DATA_FOLDER, PROCESSED_DATA_FOLDER, RESULTS_FOLDER, IMAGE_SIZE
 
 BLUR_LIMIT = 300
-TRAIN_SHARE = 0.70
-VAL_SHARE = 0.15
 
 summary = []
 
@@ -54,17 +52,18 @@ for class_name in CLASSES:
             images[video_name] = {}
         images[video_name][int(frame_number)] = image
 
+    video_names = sorted(images)
+    held_out_video = video_names[-1]
     counts = {"train": 0, "val": 0, "test": 0}
 
-    for video_name in images:
+    for video_name in video_names:
         frame_numbers = sorted(images[video_name])
-        train_end = int(len(frame_numbers) * TRAIN_SHARE)
-        val_end = int(len(frame_numbers) * (TRAIN_SHARE + VAL_SHARE))
+        middle = len(frame_numbers) // 2
 
         for index, frame_number in enumerate(frame_numbers):
-            if index < train_end:
+            if video_name != held_out_video:
                 split = "train"
-            elif index < val_end:
+            elif index < middle:
                 split = "val"
             else:
                 split = "test"
@@ -81,6 +80,7 @@ for class_name in CLASSES:
         "unreadable": unreadable,
         "duplicates": duplicates,
         "blurry": blurry,
+        "held_out_video": held_out_video,
         "train": counts["train"],
         "val": counts["val"],
         "test": counts["test"],
