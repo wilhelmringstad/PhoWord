@@ -3,7 +3,18 @@ import { html, useEffect, useRef } from "../lib/ui.js";
 import { splitArticle } from "../lib/words.js";
 import { Icon } from "./icons.js";
 
-const ITEM_ART = new Set(["banana", "apple", "energy_drink", "chewing_gum", "health_supplement"]);
+const ITEM_ART = new Set([
+  "apple",
+  "banana",
+  "canned_corn",
+  "chewing_gum",
+  "energy_drink",
+  "health_supplement",
+  "pasta",
+  "shower_gel",
+  "toothpaste",
+  "yoghurt_drink",
+]);
 
 export function cx(...names) {
   return names.filter(Boolean).join(" ");

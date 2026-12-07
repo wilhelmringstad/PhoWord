@@ -6,7 +6,6 @@ import {
   normalizeScenario,
   normalizeWords,
 } from "./contract.js";
-import * as demo from "./demo.js";
 import { toWav } from "./wav.js";
 
 export class ApiError extends Error {
@@ -16,17 +15,6 @@ export class ApiError extends Error {
     this.kind = kind;
     this.status = status || null;
   }
-}
-
-const state = { mode: "demo" };
-
-export function getMode() {
-  return state.mode;
-}
-
-export function setMode(mode) {
-  state.mode = mode === "live" ? "live" : "demo";
-  return state.mode;
 }
 
 function url(path) {
@@ -69,43 +57,11 @@ async function shaped(task, normalize) {
   }
 }
 
-export async function probe() {
-  try {
-    return await shaped(() => request("/words", { timeout: config.timeouts.probe }), normalizeWords);
-  } catch (error) {
-    return null;
-  }
-}
-
-export async function resolveMode(preference) {
-  if (preference === "demo") {
-    setMode("demo");
-    return { mode: "demo", words: await demo.words() };
-  }
-  if (preference === "live") {
-    setMode("live");
-    return { mode: "live", words: null };
-  }
-  const words = await probe();
-  if (words && words.length) {
-    setMode("live");
-    return { mode: "live", words };
-  }
-  setMode("demo");
-  return { mode: "demo", words: await demo.words() };
-}
-
 export function getWords() {
-  if (state.mode === "demo") {
-    return shaped(() => demo.words(), normalizeWords);
-  }
   return shaped(() => request("/words"), normalizeWords);
 }
 
 export function recognize(image) {
-  if (state.mode === "demo") {
-    return shaped(() => demo.recognize(image), normalizeRecognition);
-  }
   const form = new FormData();
   form.append("image", image, image.type === "image/png" ? "photo.png" : "photo.jpg");
   return shaped(
@@ -115,16 +71,10 @@ export function recognize(image) {
 }
 
 export function getScenario(objectKey) {
-  if (state.mode === "demo") {
-    return shaped(() => demo.scenario(objectKey), normalizeScenario);
-  }
   return shaped(() => request(`/scenario?object_name=${encodeURIComponent(objectKey)}`), normalizeScenario);
 }
 
 export async function checkAnswer({ expected, audio, text }) {
-  if (state.mode === "demo") {
-    return shaped(() => demo.check({ expected, audio, text }), normalizeCheck);
-  }
   const form = new FormData();
   form.append("expected", expected);
   if (audio) {

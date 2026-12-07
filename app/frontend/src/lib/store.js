@@ -4,26 +4,6 @@ import { isLearned, markCorrect, upsertWord } from "./words.js";
 
 const STORAGE_KEY = "phoword.v1";
 
-function blankVisit() {
-  return {
-    startedAt: null,
-    photos: 0,
-    unsure: 0,
-    corrections: 0,
-    saved: 0,
-    scenesStarted: 0,
-    scenesFinished: 0,
-    spoken: 0,
-    typed: 0,
-    correct: 0,
-    quizzes: 0,
-    quizCorrect: 0,
-    quizTotal: 0,
-    talks: 0,
-    sessions: 0,
-  };
-}
-
 function blankState() {
   return {
     version: 1,
@@ -33,9 +13,6 @@ function blankState() {
     session: null,
     resume: null,
     lastWordId: null,
-    settings: { mode: null, testDate: null, buddyName: "" },
-    visit: blankVisit(),
-    visitLog: [],
   };
 }
 
@@ -64,13 +41,12 @@ function read() {
     const base = blankState();
     return {
       ...base,
-      ...parsed,
       words: Array.isArray(parsed.words) ? parsed.words : [],
       days: parsed.days && typeof parsed.days === "object" ? parsed.days : {},
       stats: { ...base.stats, ...(parsed.stats || {}) },
-      settings: { ...base.settings, ...(parsed.settings || {}) },
-      visit: { ...base.visit, ...(parsed.visit || {}) },
-      visitLog: Array.isArray(parsed.visitLog) ? parsed.visitLog : [],
+      session: parsed.session || null,
+      resume: parsed.resume || null,
+      lastWordId: parsed.lastWordId || null,
     };
   } catch (error) {
     return blankState();
@@ -120,8 +96,6 @@ export const store = createStore(read(), write);
 export const runtime = createStore({
   ready: false,
   connecting: false,
-  mode: "live",
-  preference: "live",
   knownWords: [],
   serverProblem: null,
   voice: { supported: false, loaded: false, available: false, name: "", language: "" },
@@ -139,21 +113,6 @@ function patchDay(state, patch) {
   return { ...state.days, [key]: day };
 }
 
-function counted(state, changes) {
-  const visit = { ...state.visit };
-  if (!visit.startedAt) {
-    visit.startedAt = now().toISOString();
-  }
-  Object.keys(changes).forEach((key) => {
-    visit[key] = (visit[key] || 0) + changes[key];
-  });
-  return visit;
-}
-
-export function count(changes) {
-  store.set((state) => ({ ...state, visit: counted(state, changes) }));
-}
-
 export function saveWord(word, source) {
   const before = store.get();
   const result = upsertWord(before.words, word, source, now().toISOString());
@@ -161,7 +120,6 @@ export function saveWord(word, source) {
     ...before,
     words: result.words,
     days: patchDay(before, { collect: true }),
-    visit: result.added ? counted(before, { saved: 1 }) : before.visit,
   });
   return result;
 }
@@ -202,7 +160,6 @@ export function completeTalk() {
     ...state,
     days: patchDay(state, { talk: true }),
     stats: { ...state.stats, talks: (state.stats.talks || 0) + 1 },
-    visit: counted(state, { talks: 1 }),
   }));
 }
 
@@ -222,7 +179,6 @@ export function finishSession() {
     ...state,
     session: null,
     stats: { ...state.stats, sessions: (state.stats.sessions || 0) + 1 },
-    visit: counted(state, { sessions: 1 }),
   }));
 }
 
@@ -238,35 +194,8 @@ export function setLastWord(id) {
   store.set((state) => (state.lastWordId === id ? state : { ...state, lastWordId: id }));
 }
 
-export function setSetting(key, value) {
-  store.set((state) => ({ ...state, settings: { ...state.settings, [key]: value } }));
-}
-
-function visitHasActivity(visit) {
-  return Boolean(visit && visit.startedAt);
-}
-
-export function startNewVisitor() {
-  store.set((state) => {
-    const fresh = blankState();
-    const visitLog = visitHasActivity(state.visit)
-      ? [
-          ...state.visitLog,
-          {
-            ...state.visit,
-            endedAt: now().toISOString(),
-            mode: runtime.get().mode,
-            words: state.words.map((entry) => entry.object || entry.norwegian).join(" | "),
-            learned: state.words.filter(isLearned).length,
-          },
-        ]
-      : state.visitLog;
-    return { ...fresh, settings: state.settings, visitLog };
-  });
-}
-
-export function clearVisitLog() {
-  store.set((state) => ({ ...state, visitLog: [] }));
+export function resetProgress() {
+  store.set(blankState());
 }
 
 export function activeSession(state) {

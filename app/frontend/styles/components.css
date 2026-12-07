@@ -365,11 +365,6 @@
   font-weight: 650;
 }
 
-.field__hint {
-  color: var(--slate);
-  font-size: var(--text-sm);
-}
-
 .input {
   width: 100%;
   min-height: 48px;
@@ -406,10 +401,6 @@
   border-color: var(--ink);
   border-radius: 16px;
   font-size: 1.375rem;
-}
-
-.input--date {
-  width: auto;
 }
 
 .input[disabled] {

@@ -9,7 +9,7 @@ import { Icon } from "../ui/icons.js";
 import { Button, Chip, HearButton, Norwegian, PageHead, Pill, VoiceNote } from "../ui/parts.js";
 import { TypeWord } from "../ui/typeword.js";
 
-function BuddyCard({ name }) {
+function BuddyCard() {
   return html`<section class="card buddy" aria-label="Your buddy">
     <div class="buddy__faces" aria-hidden="true">
       <img class="buddy__face" src="assets/art/learner.svg" alt="" width="72" height="72" />
@@ -18,8 +18,8 @@ function BuddyCard({ name }) {
     </div>
     <div class="buddy__text">
       <p class="label">Your buddy</p>
-      <h2 class="buddy__name">${name || "A Norwegian student"}</h2>
-      <p class="muted">${name ? "A Norwegian student. Sit together so you both can see the screen." : "Find the buddy at this stand. Sit together so you both can see the screen."}</p>
+      <h2 class="buddy__name">A Norwegian student</h2>
+      <p class="muted">Ask a Norwegian classmate, neighbour or friend. Sit together so you both can see the screen.</p>
     </div>
   </section>`;
 }
@@ -35,7 +35,6 @@ export function Talk({ inSession }) {
   const [adding, setAdding] = useState(false);
   const word = words.find((entry) => entry.id === chosen) || words[0] || null;
   const lines = talkLines(word);
-  const buddyName = String(state.settings.buddyName || config.buddyName || "").trim();
 
   const leave = () => {
     if (session) {
@@ -63,7 +62,7 @@ export function Talk({ inSession }) {
     />
     <div class="split split--side">
       <div class="stack stack--loose">
-        <${BuddyCard} name=${buddyName} />
+        <${BuddyCard} />
         <section class="stack" aria-labelledby="lines-title">
           <h2 id="lines-title">Your lines</h2>
           <ol class="lines">

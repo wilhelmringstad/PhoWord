@@ -12,7 +12,7 @@ import {
 } from "../lib/recorder.js";
 import { href } from "../lib/router.js";
 import { buildScenario, targetStepIndex } from "../lib/scenario.js";
-import { completePractice, count, saveWord, setLastWord, setResume, wordCorrect } from "../lib/store.js";
+import { completePractice, saveWord, setLastWord, setResume, wordCorrect } from "../lib/store.js";
 import { html, useEffect, useLayoutEffect, useRef, useState } from "../lib/ui.js";
 import { isLearned, wordId } from "../lib/words.js";
 import { Bear, Coach } from "../ui/bear.js";
@@ -170,7 +170,6 @@ function Feedback({ result, spoken, step, tries, revealed, last, problem, onNext
 }
 
 function ShopPlay({ word, scenario, startStep, onFinish, onLeave }) {
-  const run = useRuntime();
   const steps = scenario.steps;
   const [index, setIndex] = useState(startStep);
   const [tries, setTries] = useState(0);
@@ -219,7 +218,6 @@ function ShopPlay({ word, scenario, startStep, onFinish, onLeave }) {
   );
 
   useEffect(() => {
-    count({ scenesStarted: 1 });
     return () => {
       hush();
       if (!finished.current && progress.current.index > 0) {
@@ -262,7 +260,6 @@ function ShopPlay({ word, scenario, startStep, onFinish, onLeave }) {
     setSpoken(Boolean(payload.audio));
     try {
       const answer = await checkAnswer({ expected: step.expected, ...payload });
-      count({ [payload.audio ? "spoken" : "typed"]: 1, correct: answer.correct ? 1 : 0 });
       if (!answer.correct) {
         setTries((value) => value + 1);
       }
@@ -640,7 +637,7 @@ export function Shop({ route, inSession }) {
     setLoad({ status: "loading", message: "" });
     try {
       const known = word.object && run.knownWords.some((item) => item.object === word.object);
-      const scene = known || (word.object && run.mode === "live") ? await getScenario(word.object) : buildScenario(word);
+      const scene = known ? await getScenario(word.object) : buildScenario(word);
       if (requestRef.current === request) {
         setScenario(scene);
         setLoad({ status: "ready", message: "" });
@@ -661,7 +658,7 @@ export function Shop({ route, inSession }) {
     return () => {
       requestRef.current += 1;
     };
-  }, [activeId, run.mode]);
+  }, [activeId]);
 
   if (!word) {
     return html`<div class="page page--shop">
@@ -691,7 +688,6 @@ export function Shop({ route, inSession }) {
     const learnedNow = !wasLearned && Boolean(outcomes[target] && outcomes[target].outcome === "correct");
     const practice = correct > 0 ? completePractice("scene") : null;
     setLastWord(word.id);
-    count({ scenesFinished: 1 });
     setResume(null);
     setSummary({ lines, correct, tries, practice, learnedNow });
     setPhase("summary");

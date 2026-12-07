@@ -1,7 +1,7 @@
 import { say, useAppState, useRuntime } from "../lib/hooks.js";
 import { buildQuiz, scoreQuiz } from "../lib/quiz.js";
 import { href } from "../lib/router.js";
-import { completePractice, count, wordCorrect } from "../lib/store.js";
+import { completePractice, wordCorrect } from "../lib/store.js";
 import { html, useEffect, useLayoutEffect, useRef, useState } from "../lib/ui.js";
 import { Bear } from "../ui/bear.js";
 import { Icon } from "../ui/icons.js";
@@ -103,7 +103,6 @@ export function Quiz() {
     const score = scoreQuiz(questions, answers.current);
     score.learnedWordIds.forEach((id) => wordCorrect(id));
     const practice = score.correct > 0 ? completePractice("quiz") : null;
-    count({ quizzes: 1, quizCorrect: score.correct, quizTotal: score.total });
     setOutcome({ ...score, practice });
     window.scrollTo(0, 0);
   };

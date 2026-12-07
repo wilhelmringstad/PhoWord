@@ -1,5 +1,5 @@
 import { config } from "../../config.js";
-import { ApiError, describeError, getMode, recognize } from "../lib/api.js";
+import { ApiError, describeError, recognize } from "../lib/api.js";
 import {
   cameraPermission,
   cameraSupported,
@@ -13,7 +13,7 @@ import {
 import { useAppState, useRuntime } from "../lib/hooks.js";
 import { fileToJpeg } from "../lib/image.js";
 import { href, navigate } from "../lib/router.js";
-import { count, markCollected, pushToast, removeWord, saveWord, updateSession } from "../lib/store.js";
+import { markCollected, pushToast, removeWord, saveWord, updateSession } from "../lib/store.js";
 import { html, useEffect, useLayoutEffect, useMemo, useRef, useState } from "../lib/ui.js";
 import { findWord, tillSentence, wordId } from "../lib/words.js";
 import { Bear, Coach } from "../ui/bear.js";
@@ -325,9 +325,7 @@ export function Collect({ route, inSession }) {
   const runRecognition = async (blob, source) => {
     requestRef.current += 1;
     const request = requestRef.current;
-    const mode = getMode();
     setCard({ status: "loading", source });
-    count({ photos: 1 });
     try {
       const result = await recognize(blob);
       if (requestRef.current !== request) {
@@ -337,9 +335,6 @@ export function Collect({ route, inSession }) {
       if (!word.norwegian) {
         throw new ApiError("format", "The recognition answer has no Norwegian word.");
       }
-      if (!result.sure) {
-        count({ unsure: 1 });
-      }
       setCard({
         status: "ready",
         source,
@@ -347,7 +342,6 @@ export function Collect({ route, inSession }) {
         confidence: result.confidence,
         sure: result.sure,
         alternatives: result.alternatives,
-        mode,
         corrected: false,
         savedHere: false,
       });
@@ -422,13 +416,9 @@ export function Collect({ route, inSession }) {
   const choose = (word, how) => {
     const previous = card && card.status === "ready" ? card : null;
     const replacing = Boolean(previous && wordId(previous.word) !== wordId(word));
-    const fromPhoto = Boolean(previous && (previous.source === "camera" || previous.source === "upload"));
     if (replacing && previous.savedHere) {
       removeWord(wordId(previous.word));
       pushToast(`Removed “${previous.word.norwegian}” from your words.`);
-    }
-    if (replacing && fromPhoto && how !== "picked") {
-      count({ corrections: 1 });
     }
     const keepsPhoto = Boolean(previous) && (how === "corrected" || how === "picked");
     setCard({

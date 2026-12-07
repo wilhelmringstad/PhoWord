@@ -44,20 +44,14 @@ export function streakTitle(streak) {
 
 function ModeBadge() {
   const run = useRuntime();
-  const state = useAppState();
-  const open = () => openSettings(true);
-  const badges = [];
-  if (run.serverProblem) {
-    badges.push(html`<button type="button" class="mode mode--problem" onClick=${open}>
+  if (!run.serverProblem) {
+    return null;
+  }
+  return html`<div class="modes">
+    <button type="button" class="mode mode--problem" onClick=${() => openSettings(true)}>
       <${Icon} name="alert" size=${16} /><span>Server offline</span>
-    </button>`);
-  }
-  if (state.settings.testDate) {
-    badges.push(html`<button type="button" class="mode mode--demo" onClick=${open}>
-      <span>Test date ${state.settings.testDate.slice(5)}</span>
-    </button>`);
-  }
-  return badges.length ? html`<div class="modes">${badges}</div>` : null;
+    </button>
+  </div>`;
 }
 
 function NavLink({ to, active, icon, step, done, count, children }) {
@@ -104,7 +98,7 @@ export function Sidebar({ route }) {
       </a>
       <div class="sidebar__meta">
         <${ModeBadge} />
-        ${run.mode === "live" && !run.serverProblem && html`<span class="mode mode--live"><span class="mode__dot"></span>Server connected</span>`}
+        ${run.ready && !run.serverProblem && html`<span class="mode mode--live"><span class="mode__dot"></span>Server connected</span>`}
         <${IconButton} icon="settings" label="Settings" class="sidebar__settings" onClick=${() => openSettings(true)} />
       </div>
     </div>

@@ -1,16 +1,9 @@
 __pycache__/
-*.py[cod]
+*.pyc
 .venv/
-venv/
-.env
 .DS_Store
-node_modules/
 
 *.pt
-*.pth
-*.ckpt
-*.safetensors
-*.onnx
 
 training_and_testing/checkpoints/*
 !training_and_testing/checkpoints/.gitkeep

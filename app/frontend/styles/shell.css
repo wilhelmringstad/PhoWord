@@ -293,11 +293,6 @@
   background: currentColor;
 }
 
-.mode--demo {
-  background: var(--almost-soft);
-  color: var(--almost);
-}
-
 .mode--problem {
   background: var(--bad-soft);
   color: var(--bad);
@@ -641,29 +636,6 @@ button.mode:hover {
 .settings__item p {
   flex: 1 1 14rem;
   line-height: 1.4;
-}
-
-.settings__more {
-  display: flex;
-  flex-direction: column;
-  border: var(--hairline);
-  border-radius: 14px;
-  padding: 0 0.875rem;
-}
-
-.settings__more summary {
-  min-height: 44px;
-  padding: 0.625rem 0;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.settings__more[open] {
-  padding-bottom: 0.875rem;
-}
-
-.settings__more > * + * {
-  margin-top: var(--space-3);
 }
 
 .settings__about {

@@ -4,5 +4,6 @@ python-multipart
 torch
 torchvision
 pillow
+numpy
 transformers
 huggingface_hub

@@ -1,53 +1,34 @@
-import { config } from "../../config.js";
-import { ApiError, describeError, getWords, probe, resolveMode, setMode } from "./api.js";
-import { setDateOverride } from "./clock.js";
-import { pushToast, runtime, store } from "./store.js";
+import { ApiError, describeError, getWords } from "./api.js";
+import { pushToast, runtime } from "./store.js";
 import { primeSpeech, watchVoice } from "./speech.js";
 
-const CHOICES = ["auto", "live", "demo"];
 const RECHECK_PAUSE = 5000;
 
 let lastRecheck = 0;
 
-export function modePreference() {
-  return CHOICES.includes(config.mode) ? config.mode : "live";
-}
-
 export async function connect() {
-  const preference = modePreference();
-  runtime.set((state) => ({ ...state, connecting: true, preference }));
-  const result = await resolveMode(preference);
-  let words = result.words;
+  runtime.set((state) => ({ ...state, connecting: true }));
+  let words = [];
   let problem = null;
-  if (!words) {
-    try {
-      words = await getWords();
-    } catch (error) {
-      words = [];
-      const missing = error instanceof ApiError && error.kind === "server" && error.status === 404;
-      problem = missing ? "No PhoWord server answers at this address. Start the server and try again." : describeError(error);
-    }
+  try {
+    words = await getWords();
+  } catch (error) {
+    const missing = error instanceof ApiError && error.kind === "server" && error.status === 404;
+    problem = missing ? "No PhoWord server answers at this address. Start the server and try again." : describeError(error);
   }
   runtime.set((state) => ({
     ...state,
     ready: true,
     connecting: false,
-    mode: result.mode,
-    preference,
     knownWords: words,
     serverProblem: problem,
   }));
-  return result.mode;
+  return !problem;
 }
 
 export async function recheckServer() {
   const run = runtime.get();
-  if (!run.ready || run.connecting) {
-    return false;
-  }
-  const offline = Boolean(run.serverProblem);
-  const waiting = run.preference === "auto" && run.mode === "demo";
-  if (!offline && !waiting) {
+  if (!run.ready || run.connecting || !run.serverProblem) {
     return false;
   }
   const stamp = Date.now();
@@ -55,21 +36,11 @@ export async function recheckServer() {
     return false;
   }
   lastRecheck = stamp;
-  if (offline) {
-    await connect();
-    if (runtime.get().serverProblem) {
-      return false;
-    }
-  } else {
-    const words = await probe();
-    if (!words || !words.length) {
-      return false;
-    }
-    setMode("live");
-    runtime.set((state) => ({ ...state, mode: "live", knownWords: words, serverProblem: null }));
+  const connected = await connect();
+  if (connected) {
+    pushToast("Connected to the PhoWord server.", "good");
   }
-  pushToast("Connected to the PhoWord server.", "good");
-  return true;
+  return connected;
 }
 
 export function watchServer() {
@@ -81,10 +52,6 @@ export function watchServer() {
   window.addEventListener("focus", check);
   window.addEventListener("online", check);
   document.addEventListener("visibilitychange", check);
-}
-
-export function applyTestDate() {
-  setDateOverride(store.get().settings.testDate);
 }
 
 export function startVoice() {
