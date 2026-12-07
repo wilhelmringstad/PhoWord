@@ -3,6 +3,7 @@ from torchvision import models
 from config import CLASSES, IMAGE_SIZE
 
 
+#version A, our own small cnn from scratch
 class SimpleCNN(nn.Module):
     def __init__(self, number_of_classes):
         super().__init__()
@@ -30,6 +31,7 @@ def build_model(version):
     if version == "A":
         model = SimpleCNN(len(CLASSES))
     else:
+        #version B, resnet18 from imagenet, we only train last layer
         model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
         for parameter in model.parameters():
             parameter.requires_grad = False

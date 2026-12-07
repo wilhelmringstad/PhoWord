@@ -6,6 +6,7 @@ from backend.learning.answer_check import check_answer
 from backend.models.programmed.object_recognition import recognize
 from backend.models.low_code.speech_recognition import transcribe
 
+#under 0.6 the model is not sure
 SURE_LIMIT = 0.6
 
 app = FastAPI()
@@ -15,6 +16,7 @@ app = FastAPI()
 def recognize_object(image: bytes = File()):
     results = recognize(image)
 
+    #list is sorted, first one is the best guess
     best = results[0]
     second = results[1]
     third = results[2]

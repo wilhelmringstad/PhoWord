@@ -6,6 +6,7 @@ def get_scenario(object_name):
     if word is None:
         return None
 
+    #cashier says the same every time, only the answer in line 2 has the word
     steps = [
         {
             "cashier": "Hei!",

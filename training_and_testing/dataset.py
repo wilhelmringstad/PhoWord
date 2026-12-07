@@ -6,6 +6,7 @@ from config import PROCESSED_DATA_FOLDER, IMAGE_SIZE, BATCH_SIZE
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 
+#only the training pictures get flipped, rotated and different light
 train_transform = transforms.Compose([
     transforms.RandomHorizontalFlip(),
     transforms.RandomRotation(15),

@@ -31,6 +31,7 @@ def run_epoch(model, loader, optimizer=None):
         outputs = model(images)
         loss = loss_function(outputs, labels)
 
+        #only learns on training, not on validation
         if optimizer is not None:
             optimizer.zero_grad()
             loss.backward()
@@ -70,6 +71,7 @@ for version in ["A", "B"]:
             })
             print(name, "epoch", epoch, "train acc", round(train_accuracy, 3), "val acc", round(val_accuracy, 3))
 
+            #saves the epoch with best val accuracy
             if val_accuracy > best_val_accuracy:
                 best_val_accuracy = val_accuracy
                 torch.save(model.state_dict(), os.path.join(CHECKPOINT_FOLDER, name + ".pt"))

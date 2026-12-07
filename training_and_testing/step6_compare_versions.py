@@ -11,6 +11,7 @@ accuracy_b = results[results["version"] == "B"]["test_accuracy"]
 print("Version A mean:", round(accuracy_a.mean(), 3), "std:", round(accuracy_a.std(), 3))
 print("Version B mean:", round(accuracy_b.mean(), 3), "std:", round(accuracy_b.std(), 3))
 
+#checks the rules for t-test first
 print("Normal distribution A (Shapiro) p =", round(shapiro(accuracy_a).pvalue, 3))
 print("Normal distribution B (Shapiro) p =", round(shapiro(accuracy_b).pvalue, 3))
 print("Equal variance (Levene) p =", round(levene(accuracy_a, accuracy_b).pvalue, 3))

@@ -22,4 +22,5 @@ BATCH_SIZE = 16
 LEARNING_RATE = 0.001
 EPOCHS = 10
 
+#trains every version 5 times so we can do t-test
 SEEDS = [1, 2, 3, 4, 5]

@@ -7,6 +7,7 @@ from PIL import Image
 from torchvision import models, transforms
 
 WEIGHTS_FILE = os.path.join(os.path.dirname(__file__), "weights", "object_model.pt")
+#has to be in alphabetic order like the folders in training
 CLASS_NAMES = [
     "apple",
     "banana",
@@ -47,6 +48,7 @@ def get_confidence(result):
 
 def recognize(image_bytes):
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    #same crop as in step 2
     image = crop_to_square(image)
     tensor = transform(image).unsqueeze(0)
 

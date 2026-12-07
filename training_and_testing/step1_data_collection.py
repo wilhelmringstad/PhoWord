@@ -2,6 +2,7 @@ import os
 import cv2
 from config import CLASSES, VIDEO_FOLDER, RAW_DATA_FOLDER
 
+#takes every 10th frame, the ones between are almost the same
 FRAME_STEP = 10
 
 for class_name in CLASSES:

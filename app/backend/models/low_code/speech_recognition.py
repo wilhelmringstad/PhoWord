@@ -15,6 +15,7 @@ def transcribe(wav_bytes):
     with wave.open(io.BytesIO(wav_bytes), "rb") as wav_file:
         frames = wav_file.readframes(wav_file.getnframes())
 
+    #makes the sound to numbers between -1 and 1
     audio = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768
 
     result = recognizer(

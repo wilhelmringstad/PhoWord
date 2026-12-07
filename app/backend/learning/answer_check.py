@@ -14,6 +14,7 @@ def check_answer(heard, expected):
     expected_words = clean(expected)
 
     wrong_words = []
+    #word counts as right if it is 90% the same
     for word in expected_words:
         if not get_close_matches(word, heard_words, n=1, cutoff=0.9):
             wrong_words.append(word)

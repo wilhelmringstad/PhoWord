@@ -61,6 +61,7 @@ for version in ["A", "B"]:
         results.append({"version": version, "seed": seed, "test_accuracy": accuracy})
         print(name, "test accuracy", round(accuracy, 3))
 
+        #best run is used for the pictures
         if accuracy > best_accuracy:
             best_accuracy = accuracy
             best_labels = all_labels
@@ -86,6 +87,7 @@ for version in ["A", "B"]:
     plt.savefig(os.path.join(RESULTS_FOLDER, "examples_" + version + ".png"))
     plt.close()
 
+    #max 10 wrong guesses, spread over the test set
     mistakes = []
     for i in range(len(best_labels)):
         if best_labels[i] != best_predictions[i]:

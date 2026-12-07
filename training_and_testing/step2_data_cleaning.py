@@ -4,6 +4,7 @@ import cv2
 import pandas as pd
 from config import CLASSES, RAW_DATA_FOLDER, PROCESSED_DATA_FOLDER, RESULTS_FOLDER, IMAGE_SIZE
 
+#50 on the big pictures removed most of the bananas and apples, 300 on 128x128 works fine
 BLUR_LIMIT = 300
 
 summary = []
@@ -35,6 +36,7 @@ for class_name in CLASSES:
             continue
         seen_hashes.append(image_hash)
 
+        #cuts out a square in the middle and makes it smaller
         height, width = image.shape[:2]
         side = min(height, width)
         top = (height - side) // 2
@@ -52,6 +54,7 @@ for class_name in CLASSES:
             images[video_name] = {}
         images[video_name][int(frame_number)] = image
 
+    #last video is not used in training, first half is val and second half is test
     video_names = sorted(images)
     held_out_video = video_names[-1]
     counts = {"train": 0, "val": 0, "test": 0}
