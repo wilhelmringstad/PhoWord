@@ -76,28 +76,25 @@ for version in ["A", "B"]:
     plt.savefig(os.path.join(RESULTS_FOLDER, "confusion_matrix_" + version + ".png"))
     plt.close()
 
-    plt.figure(figsize=(16, 7))
+    #first test picture of every product
+    plt.figure(figsize=(16, 8))
     for class_index in range(len(class_names)):
-        positions = []
-        for i in range(len(best_labels)):
-            if best_labels[i] == class_index:
-                positions.append(i)
-        show_example(class_index + 1, positions[len(positions) // 2], best_labels, best_predictions)
+        first = best_labels.index(class_index)
+        show_example(class_index + 1, first, best_labels, best_predictions)
     plt.tight_layout()
     plt.savefig(os.path.join(RESULTS_FOLDER, "examples_" + version + ".png"))
     plt.close()
 
-    #max 10 wrong guesses, spread over the test set
+    #first 10 wrong guesses
     mistakes = []
     for i in range(len(best_labels)):
-        if best_labels[i] != best_predictions[i]:
+        if best_labels[i] != best_predictions[i] and len(mistakes) < 10:
             mistakes.append(i)
 
     if len(mistakes) > 0:
-        count = min(10, len(mistakes))
-        plt.figure(figsize=(16, 7))
-        for number in range(count):
-            show_example(number + 1, mistakes[number * len(mistakes) // count], best_labels, best_predictions)
+        plt.figure(figsize=(16, 8))
+        for number in range(len(mistakes)):
+            show_example(number + 1, mistakes[number], best_labels, best_predictions)
         plt.tight_layout()
         plt.savefig(os.path.join(RESULTS_FOLDER, "mistakes_" + version + ".png"))
         plt.close()

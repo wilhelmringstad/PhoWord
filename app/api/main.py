@@ -11,7 +11,6 @@ SURE_LIMIT = 0.6
 
 app = FastAPI()
 
-
 @app.post("/recognize")
 def recognize_object(image: bytes = File()):
     results = recognize(image)
@@ -29,26 +28,16 @@ def recognize_object(image: bytes = File()):
     if best["confidence"] >= SURE_LIMIT:
         sure = True
 
-    answer = {
-        "object": best["object"],
-        "norwegian": word["norwegian"],
-        "english": word["english"],
-        "sentence": word["sentence"],
-        "sentence_english": word["sentence_english"],
-        "confidence": best["confidence"],
-        "sure": sure,
-        "alternatives": [
+    answer = {"object": best["object"], "norwegian": word["norwegian"], "english": word["english"],
+        "sentence": word["sentence"], "sentence_english": word["sentence_english"], "confidence": best["confidence"],
+        "sure": sure, "alternatives": [
             {"object": second["object"], "norwegian": second_word["norwegian"], "confidence": second["confidence"]},
-            {"object": third["object"], "norwegian": third_word["norwegian"], "confidence": third["confidence"]},
-        ],
-    }
+            {"object": third["object"], "norwegian": third_word["norwegian"], "confidence": third["confidence"]}]}
     return answer
-
 
 @app.get("/words")
 def words():
     return get_all_words()
-
 
 @app.get("/scenario")
 def scenario(object_name: str):
@@ -57,16 +46,13 @@ def scenario(object_name: str):
         raise HTTPException(status_code=404, detail="Unknown object")
     return result
 
-
 @app.post("/check-text")
 def check_text(expected: str = Form(), text: str = Form()):
     return check_answer(text, expected)
-
 
 @app.post("/check-audio")
 def check_audio(expected: str = Form(), audio: bytes = File()):
     heard = transcribe(audio)
     return check_answer(heard, expected)
-
 
 app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
