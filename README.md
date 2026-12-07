@@ -11,8 +11,12 @@ Run the app
 
 Train and test
 
+The videos are not included because they are too big. Our results are in training_and_testing/results.
+
 1. pip install -r training_and_testing/requirements.txt
 2. cd training_and_testing
-3. Put the videos in data/videos/<product>/
+3. Put the videos in data/videos/<product>/ (one folder per product in config.py)
 4. Run step1 to step6 in order
 5. Check results for output
+
+Step 3 and step 6 can be run without the videos.
