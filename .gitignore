@@ -11,6 +11,7 @@ app/backend/models/low_code/weights/*
 !app/backend/models/low_code/weights/.gitkeep
 app/backend/models/programmed/weights/*
 !app/backend/models/programmed/weights/.gitkeep
+!app/backend/models/programmed/weights/object_model.pt
 
 training_and_testing/data/raw/*
 !training_and_testing/data/raw/.gitkeep
